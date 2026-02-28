@@ -1,0 +1,17 @@
+<div class="card">
+  <%# 投稿した画像を表示。%>
+  <%= link_to image_tag(prototype.image, class: :card__img), prototype_path(prototype) %>
+
+  <div class="card__body">
+    <%# タイトルを表示 %>
+    <%= link_to prototype.title, prototype_path(prototype), class: :card__title %>
+
+    <%# キャッチコピーを表示 %>
+    <p class="card__summary">
+      <%= prototype.catch_copy %>
+    </p>
+
+    <%# 投稿者名を表示 %>
+    <%= link_to "by #{prototype.user.name}", user_path(prototype.user), class: :card__user %>
+  </div>
+</div>

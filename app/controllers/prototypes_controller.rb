@@ -18,6 +18,18 @@ class PrototypesController < ApplicationController
     end
   end
 
+  def destroy
+    prototype = Prototype.find(params[:id])
+    # 2. ログインしている、かつ投稿者本人であるかチェック
+    if user_signed_in? && current_user.id == prototype.user_id
+      prototype.destroy
+      redirect_to root_path
+    else
+      # ログインしていない、または本人でない場合はトップやログイン画面へ
+      redirect_to root_path
+    end
+  end
+
   def show
     @prototype = Prototype.find(params[:id])
     # コメント投稿フォーム用の空のインスタンス変数を定義
